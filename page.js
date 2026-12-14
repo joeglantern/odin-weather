@@ -100,7 +100,6 @@ function show(state, message) {
   document.body.dataset.sky = ready ? weather.sky : "";
   byId("now").hidden = !ready;
   byId("week-top").hidden = !ready;
-  byId("hint").hidden = !ready;
   byId("snapped").hidden = state !== "failed";
   byId("again").hidden = state !== "failed";
   byId("days").hidden = bare || state === "failed";

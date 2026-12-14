@@ -120,7 +120,12 @@ input[aria-invalid="true"] {
   border: 2px solid var(--wrong);
 }
 
+.hint {
+  text-wrap: balance;
+}
+
 .error {
+  margin-top: 0.75rem;
   color: var(--wrong);
   font-weight: 700;
   overflow-wrap: anywhere;
