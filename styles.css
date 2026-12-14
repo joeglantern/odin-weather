@@ -1,0 +1,319 @@
+:root {
+  --ink: #22282b;
+  --sky: #f3f4f1;
+  --line: #22282b;
+  --wrong: #a3201a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background: var(--sky);
+  font: 400 1.0625rem/1.5 "Instrument Sans", sans-serif;
+}
+
+/* The page takes the colour of the sky outside. */
+[data-sky="sun"] {
+  --sky: #cdeaf7;
+}
+
+[data-sky="moon"],
+[data-sky="partly-night"] {
+  --sky: #dcdcee;
+}
+
+[data-sky="partly"] {
+  --sky: #dcecf2;
+}
+
+[data-sky="cloud"],
+[data-sky="wind"] {
+  --sky: #dfe3e4;
+}
+
+[data-sky="rain"] {
+  --sky: #bfd0d6;
+}
+
+[data-sky="storm"] {
+  --sky: #c6c4d3;
+}
+
+[data-sky="snow"] {
+  --sky: #eff5f8;
+}
+
+[data-sky="fog"] {
+  --sky: #e6e5df;
+}
+
+h1,
+h2,
+h3,
+p,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ol {
+  list-style: none;
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #14509e;
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem);
+}
+
+/* Asking for a place */
+.search label {
+  font-weight: 700;
+}
+
+.search div {
+  display: flex;
+  gap: 0.5rem;
+  margin-block: 0.25rem;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  max-width: 22rem;
+}
+
+.search button {
+  flex: none;
+}
+
+input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.75rem;
+  background: #ffffff;
+  border: 1px solid #5d676c;
+  border-radius: 3px;
+}
+
+input[aria-invalid="true"] {
+  border: 2px solid var(--wrong);
+}
+
+.error {
+  color: var(--wrong);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+button {
+  min-height: 3rem;
+  padding: 0.5rem 1.125rem;
+  background: none;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search button {
+  color: #ffffff;
+  background: var(--ink);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+/* Still read aloud when the weather itself is on the page. */
+.read-only-aloud {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+/* Right now */
+.now {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.degrees {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: clamp(5rem, 20vw, 9rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.said {
+  max-width: 34rem;
+  font-size: 1.1875rem;
+  overflow-wrap: anywhere;
+}
+
+#again {
+  margin-top: 0.75rem;
+}
+
+.sky-picture {
+  width: clamp(6.5rem, 26vw, 15rem);
+  height: auto;
+}
+
+/* The week, hung out on one line. Each day brings its own piece of line,
+   so it still joins up when the days wrap onto a second row. */
+.week {
+  margin-top: 1.5rem;
+}
+
+h2 {
+  font-size: 1.1875rem;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 1.75rem 0;
+  margin-top: 0.75rem;
+}
+
+.days li {
+  position: relative;
+  padding: 0 0.25rem;
+  text-align: center;
+}
+
+.days li::before {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--line);
+}
+
+.wear {
+  position: relative;
+  display: block;
+  width: min(100%, 7rem);
+  height: auto;
+  margin: 0 auto 0.5rem;
+  transform-origin: 50% 11%;
+}
+
+/* Wind pushes the clothes to one side. */
+[data-wind="breezy"] .wear {
+  transform: skewX(-7deg);
+}
+
+[data-wind="windy"] .wear {
+  transform: skewX(-16deg);
+}
+
+.symbols {
+  position: absolute;
+}
+
+.snapped {
+  display: block;
+  width: 100%;
+  height: 8rem;
+  margin-top: 0.75rem;
+}
+
+h3 {
+  font-size: 1.0625rem;
+}
+
+.range {
+  font-variant-numeric: tabular-nums;
+}
+
+.range b {
+  font-size: 1.25rem;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  margin-top: 2rem;
+}
+
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+}
+
+@media (hover: hover) {
+  button:hover {
+    background: rgb(255 255 255 / 60%);
+  }
+
+  .search button:hover {
+    background: #40494d;
+  }
+}
+
+@media (max-width: 800px) {
+  .days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .now {
+    margin-top: 1.5rem;
+    gap: 0.5rem;
+  }
+
+  .degrees {
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+}

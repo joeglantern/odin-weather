@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; script-src 'self'; connect-src https://weather.visualcrossing.com; form-action 'none'; base-uri 'none'">
+    <title>What to wear this week</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&amp;display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="page.js" type="module"></script>
+  </head>
+  <body>
+    <svg class="symbols" width="0" height="0" aria-hidden="true">
+      <symbol id="shirt" viewBox="0 0 100 124">
+        <path d="M34 14q16 12 32 0l26 14-9 20-13-6v54H30V42l-13 6-9-20z" fill="#e2572f" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M34 4v16M66 4v16" stroke="#a8672a" stroke-width="5"/>
+      </symbol>
+      <symbol id="jumper" viewBox="0 0 100 124">
+        <path d="M34 14q16 9 32 0l18 10 12 56-15 4-10-34v50H29V50L19 84 4 80l12-56z" fill="#3c8a66" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M29 90h42M31 48h38M31 56h38" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+        <path d="M34 4v16M66 4v16" stroke="#a8672a" stroke-width="5"/>
+      </symbol>
+      <symbol id="coat" viewBox="0 0 100 124">
+        <path d="M32 14h36l18 12 10 58-15 3-9-32v61H28V55l-9 32-15-3 10-58z" fill="#8a5331" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M50 30v86M32 14l18 22 18-22M34 86h10M56 86h10" fill="none" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M56 48h.1M56 64h.1M56 80h.1" stroke="#22282b" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+        <path d="M32 4v16M68 4v16" stroke="#a8672a" stroke-width="5"/>
+      </symbol>
+      <symbol id="raincoat" viewBox="0 0 100 124">
+        <path d="M36 14h28q8 10 4 20l18 8 8 46-14 3-8-28v45H28V63l-8 28-14-3 8-46 18-8q-4-10 4-20z" fill="#f5c518" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M38 20q12 8 24 0 3 12-12 18-15-6-12-18z" fill="#c99a00" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M50 38v70" fill="none" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M56 54h.1M56 70h.1M56 86h.1" stroke="#22282b" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+        <path d="M36 4v16M64 4v16" stroke="#a8672a" stroke-width="5"/>
+      </symbol>
+      <symbol id="waiting" viewBox="0 0 100 124">
+        <path d="M34 14q16 12 32 0l26 14-9 20-13-6v54H30V42l-13 6-9-20z" fill="none" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 7"/>
+        <path d="M34 4v16M66 4v16" stroke="#a8672a" stroke-width="5"/>
+      </symbol>
+      <symbol id="pegs" viewBox="0 0 100 124">
+        <path d="M34 4v16M66 4v16" stroke="#a8672a" stroke-width="5"/>
+      </symbol>
+      <symbol id="sun" viewBox="0 0 126 126">
+        <circle cx="64" cy="56" r="27" fill="#f9c22b" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M64 8v12M64 92v12M16 56h12M100 56h12M30 22l9 9M89 81l9 9M98 22l-9 9M39 81l-9 9" fill="none" stroke="#22282b" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
+      </symbol>
+      <symbol id="moon" viewBox="0 0 126 126">
+        <path d="M78 16a42 42 0 1 0 22 62A36 36 0 0 1 78 16z" fill="#f4dc8a" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="partly" viewBox="0 0 126 126">
+        <g transform="translate(22 -14) scale(.9)">
+        <circle cx="64" cy="56" r="27" fill="#f9c22b" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M64 8v12M64 92v12M16 56h12M100 56h12M30 22l9 9M89 81l9 9M98 22l-9 9M39 81l-9 9" fill="none" stroke="#22282b" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
+        </g>
+        <path d="M34 92a21 21 0 0 1 1-42 30 30 0 0 1 57-6 24 24 0 0 1 9 48z" fill="#ffffff" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="partly-night" viewBox="0 0 126 126">
+        <path d="M96 4a30 30 0 1 0 16 46A27 27 0 0 1 96 4z" fill="#f4dc8a" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M34 92a21 21 0 0 1 1-42 30 30 0 0 1 57-6 24 24 0 0 1 9 48z" fill="#ffffff" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="cloud" viewBox="0 0 126 126">
+        <g transform="translate(26 -6) scale(.8)">
+        <path d="M34 92a21 21 0 0 1 1-42 30 30 0 0 1 57-6 24 24 0 0 1 9 48z" fill="#c4cccf" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+        <path d="M34 92a21 21 0 0 1 1-42 30 30 0 0 1 57-6 24 24 0 0 1 9 48z" fill="#ffffff" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="rain" viewBox="0 0 126 126">
+        <path d="M34 92a21 21 0 0 1 1-42 30 30 0 0 1 57-6 24 24 0 0 1 9 48z" fill="#f4f7f8" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M40 100l-5 14M62 100l-5 14M84 100l-5 14" stroke="#14609a" stroke-width="5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="storm" viewBox="0 0 126 126">
+        <path d="M34 92a21 21 0 0 1 1-42 30 30 0 0 1 57-6 24 24 0 0 1 9 48z" fill="#a9abba" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M66 78 48 102h14l-6 20 22-28H64z" fill="#f9c22b" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="snow" viewBox="0 0 126 126">
+        <path d="M34 92a21 21 0 0 1 1-42 30 30 0 0 1 57-6 24 24 0 0 1 9 48z" fill="#ffffff" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M38 102v14M31.5 105.5l13 7M44.5 105.5l-13 7M76 102v14M69.5 105.5l13 7M82.5 105.5l-13 7" stroke="#2b6f93" stroke-width="3.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="fog" viewBox="0 0 126 126">
+        <path d="M22 34h76M34 52h80M14 70h84M30 88h66" stroke="#7d868a" stroke-width="7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="wind" viewBox="0 0 126 126">
+        <path d="M12 46h62a14 14 0 1 0-13-19M12 64h88a14 14 0 1 1-13 19M12 82h42a11 11 0 1 1-10 15" fill="none" stroke="#22282b" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+      </symbol>
+    </svg>
+
+    <main class="page">
+      <form class="search" method="post" novalidate>
+        <label for="place-name">Town or city</label>
+        <div>
+          <input id="place-name" name="place" type="text" maxlength="120" autocomplete="address-level2" aria-describedby="place-error">
+          <button type="submit">Show weather</button>
+        </div>
+        <p class="error" id="place-error" hidden></p>
+      </form>
+
+      <section class="now" id="now" aria-labelledby="place" hidden>
+        <div>
+          <h1 id="place">Weather</h1>
+          <p class="degrees" id="degrees"></p>
+          <p class="said" id="summary"></p>
+        </div>
+        <svg class="sky-picture" viewBox="0 0 126 126" aria-hidden="true"><use id="sky" href="#cloud"></use></svg>
+      </section>
+
+      <section class="week" aria-label="This week">
+        <p class="said" id="status" role="status"></p>
+        <button id="again" type="button" hidden>Try again</button>
+        <div class="offer" id="week-top" hidden>
+          <h2>What to wear this week</h2>
+          <button id="unit" type="button">Show °F</button>
+        </div>
+        <ol class="days" id="days"></ol>
+        <div id="snapped" hidden>
+          <svg class="snapped" viewBox="0 0 300 100" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+            <path d="M-600 12h690q18 2 20 30t-8 44M900 12H212q-16 2-20 26t10 34" fill="none" stroke="#22282b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M40 4v16M72 4v16M240 4v16" stroke="#a8672a" stroke-width="5"/>
+          </svg>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <p id="hint" hidden>Wrong place? Add the country, like “Nairobi, Kenya”.</p>
+        <a href="https://www.visualcrossing.com/">Weather data from Visual Crossing</a>
+      </footer>
+    </main>
+    <noscript><p>This page needs JavaScript to fetch the weather.</p></noscript>
+  </body>
+</html>
