@@ -72,12 +72,12 @@ function makeDay({ name, high, low, wet, wind, wear }) {
   return day;
 }
 
-// Before there is any weather, the line holds bare pegs or dotted outlines.
-function hang(name) {
+// While the weather is on its way, the line holds dotted outlines.
+function hangOutlines() {
   byId("days").replaceChildren(
     ...Array.from({ length: DAYS }, () => {
       const day = make("li");
-      day.append(drawing(name, "wear"));
+      day.append(drawing("waiting", "wear"));
       return day;
     }),
   );
@@ -96,17 +96,21 @@ function drawWeather() {
 // The page is always in exactly one of these: first, waiting, ready, unknown, failed.
 function show(state, message) {
   const ready = state === "ready";
+  const bare = state === "first" || state === "unknown";
   document.body.dataset.sky = ready ? weather.sky : "";
   byId("now").hidden = !ready;
   byId("week-top").hidden = !ready;
   byId("hint").hidden = !ready;
   byId("snapped").hidden = state !== "failed";
   byId("again").hidden = state !== "failed";
-  byId("days").hidden = state === "failed";
+  byId("days").hidden = bare || state === "failed";
+  byId("welcome").hidden = state !== "first";
+  byId("scene").hidden = !bare;
+  byId("scene").dataset.state = state;
   byId("status").textContent = message;
   byId("status").classList.toggle("read-only-aloud", ready);
   if (ready) drawWeather();
-  else hang(state === "waiting" ? "waiting" : "pegs");
+  else if (state === "waiting") hangOutlines();
 }
 
 function showError(error) {
@@ -169,7 +173,7 @@ document.addEventListener("visibilitychange", () => {
 
 const remembered = readPlace(recall("place") ?? "");
 if (remembered.error) {
-  show("first", "Type a place to see what to wear this week.");
+  show("first", "");
 } else {
   input.value = remembered.place;
   find(remembered.place);

@@ -258,6 +258,92 @@ h2 {
   position: absolute;
 }
 
+/* Before the first search, and when a place isn't found: the line itself,
+   between two posts. Each piece is placed alone, so the line fits any width. */
+.scene {
+  position: relative;
+  height: 21rem;
+  margin-top: 1.5rem;
+  border-bottom: 3px solid var(--line);
+}
+
+.scene[data-state="unknown"] {
+  height: 15rem;
+}
+
+.scene svg {
+  position: absolute;
+}
+
+.post {
+  top: 0;
+  left: 0;
+  width: 5rem;
+  height: 100%;
+}
+
+.post.right {
+  right: 0;
+  left: auto;
+}
+
+.hung {
+  position: absolute;
+  top: 1.5rem;
+  left: 2.5rem;
+  right: 2.5rem;
+}
+
+.rope {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3.75rem;
+}
+
+.socks,
+.odd-sock,
+.loose-pegs {
+  transform: translateX(-50%);
+}
+
+.socks {
+  top: 1.25rem;
+  left: 22%;
+  width: 9.5rem;
+}
+
+.odd-sock {
+  top: 2rem;
+  left: 50%;
+  width: 5.5rem;
+}
+
+.loose-pegs {
+  top: 2rem;
+  left: 62%;
+  width: 5rem;
+}
+
+.basket {
+  bottom: -3px;
+  left: 50%;
+  width: 15rem;
+}
+
+[data-state="first"] .odd-sock,
+[data-state="unknown"] :is(.socks, .loose-pegs, .basket) {
+  display: none;
+}
+
+.welcome {
+  max-width: 36rem;
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.625rem, 4vw, 2.25rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
 .snapped {
   display: block;
   width: 100%;
@@ -303,6 +389,34 @@ h3 {
 }
 
 @media (max-width: 800px) {
+  .scene {
+    height: 17rem;
+  }
+
+  .post {
+    width: 4rem;
+  }
+
+  .hung {
+    left: 2rem;
+    right: 2rem;
+  }
+
+  .socks {
+    left: 27%;
+    width: 7rem;
+  }
+
+  .loose-pegs {
+    left: 72%;
+    width: 4rem;
+  }
+
+  .basket {
+    left: 46%;
+    width: 9.5rem;
+  }
+
   .days {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
